@@ -1,0 +1,14 @@
+node_modules
+.env*
+!.env.example
+dist
+uploads
+src/generated
+.mail
+coverage
+uploads-test
+
+.DS_Store
+*.log
+*.pem
+*.key

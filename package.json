@@ -1,0 +1,61 @@
+{
+  "name": "useeffect",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "seed": "node --import tsx prisma/seed.ts",
+    "dev": "tsx watch src/server.ts",
+    "build": "prisma generate && tsc",
+    "start": "node dist/src/server.js",
+    "lint": "eslint src tests prisma scripts",
+    "format": "prettier --write src tests prisma/*.ts scripts",
+    "test": "node scripts/test.mjs",
+    "verify": "node --import tsx scripts/verify.ts",
+    "test:offline": "node --import tsx scripts/offline.mjs",
+    "admin": "node --import tsx scripts/admin.ts",
+    "postinstall": "prisma generate",
+    "docs": "node scripts/export.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bcryptjs": "^2.4.3",
+    "cookie": "^1.1.1",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "nodemailer": "^8.0.5",
+    "pg": "^8.23.1",
+    "sharp": "^0.34.5",
+    "swagger-ui-dist": "^5.30.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.4.3",
+    "@types/bcryptjs": "2.4.6",
+    "@types/cors": "^2",
+    "@types/express": "^5",
+    "@types/jsonwebtoken": "^9",
+    "@types/multer": "^2",
+    "@types/node": "^24",
+    "@types/supertest": "^6",
+    "eslint": "^9",
+    "prettier": "^3",
+    "prisma": "7.10.1",
+    "supertest": "^7",
+    "tsx": "^4",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8",
+    "vitest": "^4"
+  }
+}

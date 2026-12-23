@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_DB: useeffect
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run setup}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop -d useeffect -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://shop:${POSTGRES_PASSWORD}@db:5432/useeffect
+      TEST_DATABASE_URL: postgresql://shop:${POSTGRES_PASSWORD}@db:5432/useeffect_test
+      UPLOAD_DIR: /app/uploads
+    command: ["sh","-ec","npm run migrate && if [ \"$$NODE_ENV\" = development ]; then node dist/prisma/seed.js; fi && npm start"]
+    ports:
+      - "127.0.0.1:${PORT:-4000}:${PORT:-4000}"
+    volumes:
+      - uploads:/app/uploads
+      - mail:/app/.mail
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:'+process.env.PORT+'/api/v1/categories').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+volumes:
+  postgres:
+  uploads:
+  mail:
