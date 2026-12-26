@@ -7,18 +7,20 @@ Node.js 24, Express 5, TypeScript strict, Prisma 7 va PostgreSQL 16 asosidagi do
 - [Prisma modellari](prisma/schema.prisma) va [SQL migratsiyasi](prisma/migrations/001_init/migration.sql)
 - [So‘rovlar va test misollari](tests/scenarios.mjs)
 
-## Backendni kompyuterda, bazani Docker orqali ishga tushirish
+## VS Code terminalida ishga tushirish
 
 Node.js 24 va PostgreSQL 16 kerak. useeffect va useeffect_test nomli alohida bazalar hamda ularga kiruvchi rol yarating yoki faqat db konteynerini ishga tushiring. Yangi PostgreSQL volume uchun scripts/init.sql test bazasini yaratadi.
 
 ```sh
-test -f .env || npm run setup
-docker compose up -d db
+# .env hali mavjud bo‘lmasa, avval npm run setup ni bajaring.
+# DATABASE_URL va TEST_DATABASE_URL ni mahalliy PostgreSQL hisobiga moslang.
 npm install
 npm run migrate
 npm run seed
 npm run dev
 ```
+
+Mahalliy PostgreSQL uchun 5432-portni ishlating. Faqat bazani Docker’da ishlatish uchun `docker compose up -d --wait db` ni bajaring va ikkala URL’da localhost:5433 ni ishlating. To‘liq Docker rejimida `docker compose up -d --build --wait` API’ni 4001-portda ishga tushiradi. Docker portlarini .env orqali DOCKER_PORT va DOCKER_DB_PORT bilan o‘zgartirish mumkin. Tashqi domen uchun DOCKER_PUBLIC_BASE_URL ni belgilang.
 
 Internet mavjud muhitda npm install orqali lockfile yarating va keyingi o‘rnatishlar uchun saqlang. Prisma client avtomatik generatsiya qilinadi. Model o‘zgarsa npm run generate buyrug‘ini bajaring. Portni o‘zgartirsangiz PUBLIC_BASE_URL ni ham moslang. CORS_ORIGINS vergul bilan ajratilgan frontend originlari, FRONTEND_URL esa parol tiklash sahifasining asosiy manzili. JWT davomiyligi s/m/h/d birliklarida beriladi.
 

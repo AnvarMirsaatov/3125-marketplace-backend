@@ -6,6 +6,12 @@ Bu loyiha internet do‘konining ma’lumotlarini saqlaydi va buyurtmalarni qabu
 
 [Hisob ochish va savatni sinash](#6-hisob-ochish-va-savatni-sinash) · [Keyingi safar ishga tushirish](#7-keyingi-safar-ishga-tushirish) · [Muammolar](#8-xato-chiqsa)
 
+## VS Code va Docker bir vaqtda
+
+VS Code terminalida mahalliy PostgreSQL sozlangan bo‘lsa, `npm run dev` orqali [mahalliy API](http://localhost:4000/) ni oching. Birinchi o‘rnatish uchun [ko‘rsatma](DEVELOPMENT.md)ni o‘qing.
+
+Docker quyidagi qadamlar bilan [4001-portda](http://localhost:4001/) ishlaydi. Mahalliy PostgreSQL 5432-portda, Docker bazasi 5433-portda ishlaydi. Bazalar va yuklangan fayllar alohida saqlanadi. Biridagi o‘zgarishlar ikkinchisiga avtomatik o‘tmaydi.
+
 ## 1. Docker Desktop’ni o‘rnating
 
 Docker Desktop loyihani va uning ma’lumotlar bazasini kompyuteringizda birga ishlatadi.
@@ -88,14 +94,14 @@ Loyiha ishlayotgan kompyuterda quyidagi havolalarni oching. `localhost` o‘zing
 
 | Havola | Nima ko‘rinadi? |
 | --- | --- |
-| [Swagger’ni ochish](http://localhost:4000/) | USEEFFECT API sarlavhasi va rangli tugmalar |
-| [Mahsulotlarning 1-sahifasi](http://localhost:4000/api/v1/products?page=1) | Birinchi 10 ta mahsulot |
-| [Mahsulotlarning 2-sahifasi](http://localhost:4000/api/v1/products?page=2) | Keyingi 10 ta mahsulot |
-| [Kategoriyalar](http://localhost:4000/api/v1/categories) | 8 ta kategoriya |
+| [Swagger’ni ochish](http://localhost:4001/) | USEEFFECT API sarlavhasi va rangli tugmalar |
+| [Mahsulotlarning 1-sahifasi](http://localhost:4001/api/v1/products?page=1) | Birinchi 10 ta mahsulot |
+| [Mahsulotlarning 2-sahifasi](http://localhost:4001/api/v1/products?page=2) | Keyingi 10 ta mahsulot |
+| [Kategoriyalar](http://localhost:4001/api/v1/categories) | 8 ta kategoriya |
 
 Mahsulot havolasida qavslar va inglizcha maydonlar chiqishi odatiy. Bu ma’lumot formati **JSON** deb ataladi. Yangi bazada `"success": true`, `"totalItems": 40` va `"totalPages": 4` ko‘rinsa, loyiha ishlayapti.
 
-**Swagger’da birinchi mashq.** [Swagger](http://localhost:4000/api/docs) → **products** → **GET /products** → **Try it out** ni bosing. `category` maydoniga `headsets` yozing. **Execute** ni bosing. Pastdagi **Server response** qismida `200` va quloqchinlar ro‘yxati chiqadi. Mahsulotdagi `mainImage` manzilini yangi oynada ochsangiz, rasmini ko‘rasiz.
+**Swagger’da birinchi mashq.** [Swagger](http://localhost:4001/api/docs) → **products** → **GET /products** → **Try it out** ni bosing. `category` maydoniga `headsets` yozing. **Execute** ni bosing. Pastdagi **Server response** qismida `200` va quloqchinlar ro‘yxati chiqadi. Mahsulotdagi `mainImage` manzilini yangi oynada ochsangiz, rasmini ko‘rasiz.
 
 ## 6. Hisob ochish va savatni sinash
 
@@ -173,8 +179,8 @@ Mahsulotlar va hisoblar saqlanadi. Har safar ZIP yuklash yoki yangi parol yarati
 | `no configuration file provided` yoki `Cannot find module ...setup.mjs` | 3-qadamga qayting. Terminal aynan `docker-compose.yml` bor papkada ochilishi kerak. |
 | `POSTGRES_PASSWORD` yoki `.env not found` | 4-qadamdagi A buyrug‘ini bajaring. |
 | `P1001: Can't reach database server at db:5432` | 4-qadamdagi B buyrug‘i bilan ikkala xizmatni birga yoqing. `--no-deps` qo‘shmang. Eski xatolardan keyin `USEEFFECT listening on 4000` yozilgan bo‘lsa, 5-qadamni tekshiring. |
-| `port is already allocated` | 4000 yoki 5432 portini boshqa dastur band qilgan. Loyiha boshqa papkadan ishga tushirilgan bo‘lsa, avval o‘sha nusxani to‘xtating. |
-| `localhost` ochilmayapti | `docker compose ps` bilan ikkala xizmatni tekshiring. Brauzerga aynan `http://localhost:4000/api/docs` yozing. |
+| `port is already allocated` | 4001 yoki 5433 portini boshqa dastur band qilgan. Loyiha boshqa papkadan ishga tushirilgan bo‘lsa, avval o‘sha nusxani to‘xtating. |
+| `localhost` ochilmayapti | `docker compose ps` bilan ikkala xizmatni tekshiring. Brauzerga aynan `http://localhost:4001/api/docs` yozing. |
 | `401` yoki `403` | 401 bo‘lsa qayta login qiling. 403 bo‘lsa, tanlangan amal uchun hisobingizda ruxsat borligini tekshiring. |
 | `422` | Javobdagi `errors` qismida qaysi maydon noto‘g‘ri yozilganini ko‘ring. |
 
@@ -193,4 +199,4 @@ Yordam so‘raganda xato matnini yuboring. Undagi maxfiy ma’lumotlarni oldinda
 - [OpenAPI 3.1 fayli](openapi.json)
 - [Ma’lumotlar bazasi modellari](prisma/schema.prisma)
 
-Frontend uchun asosiy manzil — `http://localhost:4000/api/v1`. Har bir kompyuterda alohida baza yaratiladi. Buyurtmalar mahalliy saqlanadi, haqiqiy to‘lov olinmaydi.
+Frontend uchun asosiy manzil — `http://localhost:4001/api/v1`. Har bir kompyuterda alohida baza yaratiladi. Buyurtmalar mahalliy saqlanadi, haqiqiy to‘lov olinmaydi.
